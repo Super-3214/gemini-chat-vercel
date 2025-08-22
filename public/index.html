@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat con Gemini AI 😃🚀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button id="new-chat-btn" class="new-chat-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Nuevo Chat
+                </button>
+            </div>
+            <nav class="chat-history-nav">
+                <h2>Historial</h2>
+                <ul id="history-list"></ul>
+            </nav>
+        </aside>
+
+        <main class="chat-container">
+            <button id="toggle-sidebar-btn" title="Ocultar/Mostrar historial">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 3H3V5H21V3ZM21 11H3V13H21V11ZM3 19H21V21H3V19Z" fill="currentColor"/></svg>
+            </button>
+            <div id="chat-history" class="chat-history">
+                <div class="welcome-message">
+                    <h1>Gemini AI</h1>
+                    <p>¿Cómo puedo ayudarte hoy?</p>
+                </div>
+            </div>
+            
+            <form id="chat-form" class="chat-form">
+                <div id="input-container" class="input-container">
+                    <textarea id="prompt-input" placeholder="Escribe tu mensaje..." required></textarea>
+                    <button id="submit-btn" type="submit" title="Enviar mensaje">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    </button>
+                </div>
+                <button id="stop-btn" type="button" title="Detener generación" class="hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg>
+                    Detener generación
+                </button>
+            </form>
+        </main>
+    </div>
+
+    <div id="custom-confirm-modal" class="modal-overlay hidden">
+        <div class="confirm-dialog">
+            <p id="confirm-message">¿Estás seguro?</p>
+            <div class="confirm-buttons">
+                <button id="confirm-yes-btn" class="confirm-btn yes">Sí, eliminar</button>
+                <button id="confirm-no-btn" class="confirm-btn no">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
